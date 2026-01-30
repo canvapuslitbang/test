@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Detail Produk — Syrella_Ceramic</title>
+
+  <link rel="stylesheet" href="./assets/css/styles.css"/>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <div class="title">
+          <strong>Syrella_Ceramic</strong>
+          <span>Hampers Lebaran • Keramik Premium</span>
+        </div>
+      </a>
+
+      <div class="actions">
+        <a class="btn" href="./katalog.html">← Kembali</a>
+        <a class="btn btn-wa" id="waHeaderBtn" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="./index.html">Home</a> / <span id="crumbName">Produk</span>
+    </div>
+
+    <section class="product-layout">
+      <div class="gallery">
+        <div class="gallery-main">
+          <img id="mainImg" src="" alt="Foto Produk"/>
+        </div>
+        <div class="gallery-controls" id="thumbs"></div>
+      </div>
+
+      <div class="product-info">
+        <h1 id="pName">Nama Produk</h1>
+        <div class="p-price" id="pPrice">Rp0</div>
+        <p class="desc" id="pDesc"></p>
+
+        <div class="split">
+          <a class="btn btn-primary" id="waOrderBtn" href="#" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+          <a class="btn" href="./katalog.html">Lihat Produk Lain</a>
+        </div>
+
+        <div class="video-wrap">
+          <h3 style="margin:0 0 10px; font-size:14px;">Video Unboxing</h3>
+          <div class="video-grid">
+            <div class="video" id="video1"></div>
+            <div class="video" id="video2"></div>
+          </div>
+        </div>
+
+        <!-- ✅ DEBUG AREA: muncul kalau data gagal load -->
+        <div id="debugBox" class="panel" style="margin-top:14px; display:none;">
+          <h3 style="margin:0 0 6px;">Debug</h3>
+          <p id="debugText" style="margin:0;"></p>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="footer">
+      © <span id="year"></span> Syrella_Ceramic. All rights reserved.
+    </footer>
+  </main>
+
+  <a class="fab-wa" id="waFab" href="#" target="_blank" rel="noopener">
+    <div class="dotwa"></div>
+    <div>
+      <span>WhatsApp</span>
+      <small>Pesan cepat</small>
+    </div>
+  </a>
+
+  <script>
+    window.WHATSAPP_NUMBER = "6282311422096";
+
+    // ✅ ini penting: kalau kebuka pakai file://, kasih peringatan
+    window.addEventListener("load", () => {
+      const isFile = location.protocol === "file:";
+      if (isFile) {
+        const box = document.getElementById("debugBox");
+        const txt = document.getElementById("debugText");
+        box.style.display = "block";
+        txt.innerHTML = `Kamu masih buka pakai <b>file://</b>. 
+        Harus pakai <b>Live Server</b> supaya JS & video jalan. 
+        Buka lewat: <code>http://127.0.0.1:5500/product.html?id=hampers-01</code>`;
+      }
+    });
+  </script>
+
+  <!-- ✅ urutan wajib -->
+  <script src="./assets/js/products.js"></script>
+  <script src="./assets/js/product.js"></script>
+
+  <!-- ✅ cek cepat apakah products.js kebaca -->
+  <script>
+    window.addEventListener("load", () => {
+      const box = document.getElementById("debugBox");
+      const txt = document.getElementById("debugText");
+
+      if (!window.SYRELLA_PRODUCTS || !window.SYRELLA_PRODUCTS.length) {
+        box.style.display = "block";
+        txt.innerHTML = `Data produk <b>tidak terbaca</b>.<br/>
+        Cek path: <code>./assets/js/products.js</code> dan jalankan via <b>Live Server</b>.`;
+      }
+    });
+  </script>
+</body>
+</html>
