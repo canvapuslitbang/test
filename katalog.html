@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Katalog — Syrella_Ceramic</title>
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+  <div class="title">
+    <strong>Syrella_Ceramic</strong>
+    <span>Hampers Lebaran • Keramik Premium</span>
+  </div>
+</a>
+
+      <div class="actions">
+        <a class="btn" href="./index.html">← Home</a>
+        <a class="btn btn-wa" id="waCatalogBtn" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-title" style="margin-top:10px;">
+      <h2>Semua Produk</h2>
+      <span id="catalogCount">Memuat...</span>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+    <footer class="footer">
+      © <span id="year"></span> Syrella_Ceramic. All rights reserved.
+    </footer>
+  </main>
+
+  <a class="fab-wa" id="waFab" href="#" target="_blank" rel="noopener">
+    <div class="dotwa"></div>
+    <div>
+      <span>WhatsApp</span>
+      <small>Pesan cepat</small>
+    </div>
+  </a>
+
+  <script>
+    window.WHATSAPP_NUMBER = "6282311422096";
+  </script>
+
+  <script src="./assets/js/products.js"></script>
+  <script src="./assets/js/katalog.js"></script>
+</body>
+</html>
